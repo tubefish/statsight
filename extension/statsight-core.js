@@ -1,9 +1,7 @@
-/* StatSight core — ONE shared module used by both the Node server (require) and the Chrome extension
- * service worker (importScripts). It contains the data API (v2) client (TTL cache, in-flight de-duplication,
- * friendly errors) and every hover-card payload builder, so hosted and direct (own API key) modes
- * produce identical cards.
+/* StatSight core — used by the Node server (require). It contains the data API (v2) client (TTL cache,
+ * in-flight de-duplication, friendly errors) and every hover-card payload builder.
  *
- *   const core = require('statsight-core');                 // or self.StatSightCore in the extension
+ *   const core = require('statsight-core');                 // (server-side only)
  *   const client = core.createClient({ getKey: () => '<key>' });
  *   const ss = core.createStatSight(client);
  *   await ss.traderPayload('PeterSchiff');
@@ -33,7 +31,7 @@
    * opts.getKey()    -> API key (string, may be async). The key is only ever sent as the x-api-key header to apiBase.
    * opts.apiBase     -> default https://api.centaur.io/v2
    * opts.fetch       -> fetch implementation (default global fetch)
-   * opts.session     -> optional async {get(key), set(key, value)} store (chrome.storage.session wrapper) for the cache
+   * opts.session     -> optional async {get(key), set(key, value)} store for the cache
    */
   function createClient(opts = {}) {
     const API_BASE = (opts.apiBase || 'https://api.centaur.io/v2').replace(/\/+$/, '');
@@ -137,7 +135,7 @@
   }
 
   // ---------- SS card builders ----------
-  /** opts.session: optional async {get,set} store used to persist the trader index across service-worker restarts. */
+  /** opts.session: optional async {get,set} store used to persist the trader index across restarts. */
   function createStatSight(api, opts = {}) {
     const session = opts.session || null;
     const MAX_CALLS = 40; // latest calls returned per trader card (the UI shows 5, "Show all" reveals the rest)

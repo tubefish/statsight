@@ -113,7 +113,7 @@
     if (area !== 'sync') return;
     for (const k of Object.keys(changes)) settings[k] = changes[k].newValue;
     applySettings();
-    // configRev is bumped by the popup whenever the mode, key or backend changes
+    // configRev is bumped by the popup whenever the backend URL changes
     if (changes.configRev || changes.backend) {
       handles = null;
       await loadHandles();

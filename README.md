@@ -23,29 +23,21 @@ All numbers come live from the trader-data v2 API. Nothing is mocked.
 
 ---
 
-## Choose how the extension gets its data
+## How the extension gets its data
 
-Click the StatSight toolbar icon and pick a mode:
+The extension always uses the hosted StatSight backend, which holds the API key on the server. Users never enter a key.
 
-| Mode | Best for | Setup |
-|---|---|---|
-| **Hosted backend** (default) | Easiest. Nothing to paste. | A StatSight backend must be running: your local one (`http://localhost:3000`) or a deployed URL. Enter it under *Backend URL* and click **Save**. |
-| **My own API key** | No server at all. | Paste your API key, then click **Save**. The extension calls `api.centaur.io` directly. |
+A StatSight backend must be running: your local one (`http://localhost:3000`) or a deployed URL. To change it, click the StatSight toolbar icon, enter the URL under *Backend URL* and click **Save**.
 
-Get a Centaur API key at https://app.centaur.io/settings/api (the free tier is enough: 1,000 requests/hour).
+To run your own backend, get an API key at https://app.centaur.io/settings/api (the free tier is enough: 1,000 requests/hour).
 
-**Own-key mode details**
-- Buttons: **Save** verifies the key with the API before storing it. **Test** checks the typed or saved key. **Clear** removes it.
-- The key is stored only in `chrome.storage.local` on this device. It is never synced, never shown again, never logged, and not readable by the X page or the content script. It is sent only to `api.centaur.io` as the `x-api-key` header.
-- The extension's permissions are `storage` plus host access to `https://api.centaur.io/*`, and nothing else.
-- It builds exactly the same cards as the server, because both run the same shared module (`extension/statsight-core.js`).
-- Caching uses the same TTLs as the server, kept in memory and in `chrome.storage.session`. Cached cards are cleared when the key changes or the browser restarts.
-- The status dot and text show the active mode and whether it is connected.
-- Errors are never silent. A bad or revoked key (HTTP 401/403) shows "The API rejected the API key…" in the popup and on the hover card. A 429 shows "Rate limited by the data API — try again shortly."
+- The extension's only permission is `storage` (for the backend URL and display settings).
+- The status dot and text show whether the backend is connected.
+- Errors are never silent. If the backend can't be reached, the popup says so. A 429 from the data API shows "Rate limited by the data API — try again shortly."
 
 ## Quick start for the hosted backend (about 5 minutes)
 
-You need Node.js 22.9 or newer and an API key (see above). Skip this section if you only use own-key mode.
+You need Node.js 22.9 or newer and an API key (see above).
 
 ~~~bash
 git clone <this repo> statsight && cd statsight
@@ -69,9 +61,7 @@ npm run check                 # syntax, manifest and secret-leak checks
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and select the `extension/` folder. You can also download the zip from the sandbox page and pick the unzipped `statsight` folder.
-3. Click the StatSight toolbar icon and choose a mode:
-   - **Hosted backend**: the URL defaults to `http://localhost:3000`. Change it to your deployed URL if needed, then click **Save**.
-   - **My own API key**: paste your key and click **Save**. No server is needed.
+3. Click the StatSight toolbar icon. The backend URL defaults to `http://localhost:3000`; change it to your deployed URL if needed, then click **Save**.
 
    A green dot means it's connected.
 4. Open https://x.com and scroll. Tracked traders show a light-blue **Check Trader Stats** badge. Hover or click the badge, or hover any $TICKER.
@@ -94,8 +84,7 @@ The popup also has a quick lookup box and toggles for badges and ticker cards.
                                                                        └────────────────────────────────┘
 ~~~
 
-- **Hosted mode:** the API key stays on the server. The extension only talks to the StatSight backend (CORS `*`).
-- **Own-key mode:** the service worker calls `api.centaur.io` itself with the user's key, and the same shared code builds the cards.
+- The API key stays on the server. The extension only talks to the StatSight backend (CORS `*`).
 - **Caching** is in-memory with TTLs and in-flight de-duplication:
   - handle index: 15 min
   - trader/ticker cards: 4 min
@@ -156,7 +145,7 @@ After deploying, open the extension popup, set the backend URL to your `https://
 
 ~~~
 server/        index.js (Express app + routes; uses the shared core)
-extension/     statsight-core.js (SHARED: data API client + TTL cache + card builders; used by server and extension) · manifest.json · content.js · background.js · popup.html/js/css · statsight-card.js · styles.css · icons/
+extension/     statsight-core.js (data API client + TTL cache + card builders; used by the server) · manifest.json · content.js · background.js · popup.html/js/css · statsight-card.js · styles.css · icons/
 web/           index.html · sandbox.js · sandbox.css · statsight-extension.zip (npm run zip)
 scripts/       check.js (npm run check) · make_icons.py (npm run icons) · zip_extension.py (npm run zip)
 render.yaml    Render blueprint

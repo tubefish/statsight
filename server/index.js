@@ -2,7 +2,7 @@
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const core = require('../extension/statsight-core.js'); // shared with the Chrome extension (direct-key mode)
+const core = require('../extension/statsight-core.js'); // data API client + card payload builders
 
 const api = core.createClient({ getKey: () => process.env.CENTAUR_API_KEY, apiBase: process.env.CENTAUR_API_BASE });
 const ss = core.createStatSight(api);

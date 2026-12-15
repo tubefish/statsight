@@ -12,7 +12,7 @@ for (const f of js) {
 const m = JSON.parse(fs.readFileSync(path.join(root, 'extension/manifest.json'), 'utf8'));
 const must = (cond, msg) => { if (!cond) { failed++; console.error('FAIL ', msg); } else console.log('ok   ', msg); };
 must(m.manifest_version === 3, 'manifest is MV3');
-must(JSON.stringify(m.host_permissions) === JSON.stringify(['https://api.centaur.io/*']), 'host_permissions limited to https://api.centaur.io/*');
+must(!m.host_permissions || m.host_permissions.length === 0, 'no host_permissions (extension only talks to the StatSight backend)');
 must(JSON.stringify(m.permissions) === JSON.stringify(['storage']), 'permissions are only [storage]');
 must((m.permissions || []).includes('storage'), 'storage permission');
 const refs = [m.background.service_worker, m.action.default_popup, ...Object.values(m.icons), ...m.content_scripts.flatMap((c) => [...c.js, ...c.css])];
