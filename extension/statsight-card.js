@@ -190,7 +190,7 @@
     const pos = collapsible(d.positions || [], 5, posItem, 'Show all');
     h += section('Open positions', pos, ps.open ? ps.open + ' open · ' + ps.long + 'L/' + ps.short + 'S · avg ' + '<span class="' + cls(ps.avgOpenReturnPct) + '">' + pct(ps.avgOpenReturnPct) + '</span>' : '');
     const callItem = (c) => '<div class="ss-call"><div class="ss-row">' + '<span class="ss-kind">' + esc(c.kind === 'view' ? 'VIEW' : String(c.type || '').toUpperCase()) + '</span>' + dirChip(c.direction) + sym(c.asset) +
-      (c.flags && c.flags.assumed ? '<span class="ss-flag" title="Inferred trade action">inferred</span>' : '') + (c.flags && c.flags.retrospective ? '<span class="ss-flag" title="Reported after the fact">late</span>' : '') +
+      (c.flags && c.flags.assumed ? '<span class="ss-flag">inferred</span>' : '') + (c.flags && c.flags.retrospective ? '<span class="ss-flag">late</span>' : '') +
       '<span class="ss-right ss-muted">' + esc(ago(c.at)) + (c.receipt && c.receipt.url ? ' · <a href="' + safeUrl(c.receipt.url) + '" target="_blank" rel="noopener">receipt ↗</a>' : '') + '</span></div>' +
       (c.receipt && c.receipt.text ? '<div class="ss-quote">“' + esc(c.receipt.text.length > 150 ? c.receipt.text.slice(0, 150) + '…' : c.receipt.text) + '”</div>' : '') + '</div>';
     const calls = collapsible(d.calls || [], 5, callItem, 'Show all');
