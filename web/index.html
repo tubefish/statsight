@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StatSight — live trader receipts for every trader on X</title>
+  <meta name="description" content="Hover any trader @handle or $TICKER to see live trader data: verified track record, open positions, receipts, theses and smart money vs crowd.">
+  <link rel="icon" href="/icons/icon48.png">
+  <link rel="stylesheet" href="/statsight.css">
+  <link rel="stylesheet" href="/sandbox.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="/icons/icon48.png" alt="" width="32" height="32"><div><h1>StatSight</h1> <span class="powered">Powered by Centaur</span><p>Hover any <b>@trader</b> or <b>$TICKER</b> for live trader receipts</p></div></div>
+    <form id="search" autocomplete="off"><input id="q" placeholder="Inspect any @handle or $TICKER…" spellcheck="false"><button>Inspect</button></form>
+    <span id="status" class="pill">connecting…</span>
+  </header>
+
+  <details class="install" open>
+    <summary>🧩 Load the Chrome extension in 30 seconds</summary>
+    <ol>
+      <li><a href="/statsight-extension.zip" download>Download the extension</a> and unzip it (or use the <code>extension/</code> folder from the repo).</li>
+      <li>Open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
+      <li>Click <b>Load unpacked</b> and pick the unzipped <code>statsight</code> folder (or the repo's <code>extension/</code> folder).</li>
+      <li>Click the StatSight icon and choose a mode: <b>Hosted backend</b> (easiest: set the URL to <code id="origin"></code> and hit <b>Save</b>) or <b>My own API key</b> (no server needed: paste a key from <a href="https://app.centaur.io/settings/api" target="_blank" rel="noopener">app.centaur.io</a>; it stays on your device).</li>
+      <li>Open <a href="https://x.com" target="_blank" rel="noopener">x.com</a>: tracked traders get a StatSight badge — hover it or any <b>$TICKER</b>.</li>
+    </ol>
+  </details>
+
+  <main>
+    <section class="feed">
+      <div class="feed-h"><h2>Live from Crypto Twitter</h2><span class="muted">Real posts parsed into calls · hover the highlights</span></div>
+      <div id="posts"><div class="ss-card ss-card-loading"><div class="ss-spinner"></div><div class="ss-muted">Loading live feed…</div></div></div>
+    </section>
+    <aside>
+      <div id="inspect" class="panel"><div class="panel-h">Inspector</div><div id="inspectBody" class="muted pad">Search, or click any highlighted @handle / $TICKER to pin its card here.</div></div>
+      <div class="panel"><div class="panel-h">Top tracked traders <span class="muted" id="handleCount"></span></div><div id="traders" class="chips"></div></div>
+      <div class="panel"><div class="panel-h">Trending (7D)</div><div id="tickers" class="chips"></div></div>
+      <p class="muted small pad">Built for a builder challenge. All numbers are live from the trader-data API.</p>
+    </aside>
+  </main>
+  <script src="/statsight-card.js"></script>
+  <script src="/sandbox.js"></script>
+</body>
+</html>

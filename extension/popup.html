@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StatSight</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div><div class="name">StatSight</div><div class="tag">Trader track records on X</div></div>
+    <span id="status" class="dot" title="Checking…"></span>
+  </header>
+  <div id="statusText" class="statusline">Checking…</div>
+
+  <form id="lookup" autocomplete="off">
+    <input id="q" placeholder="@handle or $TICKER" spellcheck="false">
+    <button type="submit">Look up</button>
+  </form>
+  <div id="result"></div>
+
+  <section class="settings">
+    <div class="seg" role="radiogroup" aria-label="Data source">
+      <label><input type="radio" name="mode" value="hosted"> <span>Hosted backend</span></label>
+      <label><input type="radio" name="mode" value="direct"> <span>My own API key</span></label>
+    </div>
+
+    <div id="hostedBox" class="mode-box">
+      <label class="field">Backend URL
+        <div class="row"><input id="backend" spellcheck="false" placeholder="http://localhost:3000"><button id="saveBackend" type="button">Save</button></div>
+      </label>
+      <div class="hint">Easiest: nothing to set up if a StatSight backend is running.</div>
+    </div>
+
+    <div id="directBox" class="mode-box">
+      <label class="field">API key
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+      </label>
+      <div class="row">
+        <button id="saveKey" type="button">Save</button>
+        <button id="testKey" type="button" class="secondary">Test</button>
+        <button id="clearKey" type="button" class="secondary danger">Clear</button>
+      </div>
+      <div id="keyState" class="hint"></div>
+      <div class="hint">Your key stays on this device and is sent only to api.centaur.io. No server needed. Get one at <a href="https://app.centaur.io/settings/api" target="_blank" rel="noopener">app.centaur.io/settings/api</a>.</div>
+    </div>
+
+    <div id="msg" class="msg" role="status"></div>
+    <label class="toggle"><input type="checkbox" id="badges"> <span>Trader badges &amp; hover cards</span></label>
+    <label class="toggle"><input type="checkbox" id="tickers"> <span>$TICKER hover cards</span></label>
+  </section>
+  <script src="statsight-card.js"></script>
+  <script src="popup.js"></script>
+  <footer class="powered">Powered by Centaur</footer>
+</body>
+</html>

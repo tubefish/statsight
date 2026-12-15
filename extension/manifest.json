@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "StatSight",
+  "version": "1.6.0",
+  "short_name": "StatSight",
+  "description": "StatSight, powered by Centaur: hover a tracked trader badge or $TICKER on X to see their live track record. Use the hosted backend or your own API key.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "StatSight",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ],
+      "js": [
+        "statsight-card.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://api.centaur.io/*"
+  ],
+  "minimum_chrome_version": "102"
+}

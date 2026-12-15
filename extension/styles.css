@@ -1,0 +1,121 @@
+/* StatSight — shared styles for the X overlay, extension popup and web sandbox. Everything is prefixed ss- */
+.ss-badge {
+  /* One look for every tier: light-blue/teal pill (tier colours live only on the chip inside the card). */
+  display: inline-flex; align-items: center; gap: 3px; margin: 0 4px; padding: 0 6px; height: 17px; border-radius: 9px;
+  font: 700 10.5px/17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: .2px;
+  color: #0b1220; background: linear-gradient(135deg, #5eead4, #38bdf8); cursor: pointer !important; vertical-align: middle; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(94, 234, 212, .25); user-select: none; flex-shrink: 1; min-width: 64px; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.ss-badge-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ss-badge:hover { filter: brightness(1.06); }
+.ss-badge::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #0b1220; box-shadow: inset 0 0 0 2px #5eead4; }
+/* Tier classes stay on the badge for data only; every tier keeps the same light-blue pill. */
+.ss-badge[class*="ss-tier-"] { color: #0b1220; background: linear-gradient(135deg, #5eead4, #38bdf8); }
+a.ss-cashtag, .ss-cashtag { text-decoration: underline dotted rgba(56, 189, 248, .8) !important; text-underline-offset: 3px; }
+
+html.ss-off .ss-badge { display: none !important; }
+html.ss-off a.ss-cashtag { text-decoration: inherit !important; }
+
+.ss-pop {
+  all: initial; position: fixed; z-index: 2147483000; display: none; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box;
+  background: #0d1117; color: #e6edf3; border: 1px solid #2a3441; border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(94, 234, 212, .08);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: left;
+  scrollbar-width: thin; scrollbar-color: #2a3441 transparent;
+}
+.ss-pop.ss-pop-open { display: block; animation: ss-in .12s ease-out; }
+@keyframes ss-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ss-pop *, .ss-card * { box-sizing: border-box; }
+
+.ss-card { padding: 14px 14px 10px; color: #e6edf3; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: left; }
+.ss-card a { color: #5eead4; text-decoration: none; }
+.ss-card a:hover { text-decoration: underline; }
+.ss-card b { font-weight: 650; color: #f0f6fc; }
+.ss-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.ss-head-txt { min-width: 0; }
+.ss-title { font-size: 15px; font-weight: 750; color: #f0f6fc; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ss-sub { font-size: 12px; color: #8b98a5; }
+.ss-avatar { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: #1f2937; vertical-align: middle; }
+.ss-avatar::before { content: attr(data-initial); color: #8b98a5; font-weight: 700; font-size: 14px; }
+.ss-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ss-avatar-xs { width: 18px; height: 18px; margin-right: 5px; }
+.ss-avatar-xs::before { font-size: 9px; }
+.ss-tier-legend-chip { cursor: pointer; }
+.ss-tier { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 1px 6px; border-radius: 6px; background: #1e293b; color: #94a3b8; }
+.ss-tier-elite { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+.ss-tier-proven { background: rgba(34, 197, 94, .14); color: #4ade80; }
+.ss-tier-active { background: rgba(56, 189, 248, .14); color: #7dd3fc; }
+.ss-tier-tracked { background: rgba(56, 189, 248, .10); color: #7dd3fc; }
+.ss-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 8px; }
+.ss-stat { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 6px 4px; text-align: center; }
+.ss-stat-v { font-size: 15px; font-weight: 750; color: #f0f6fc; }
+.ss-stat-l { font-size: 10px; color: #8b98a5; }
+.ss-up { color: #3fb950 !important; }
+.ss-down { color: #f85149 !important; }
+.ss-ok { color: #3fb950; }
+.ss-muted { color: #8b98a5; }
+.ss-small { font-size: 11.5px; margin-top: 3px; }
+.ss-bar { height: 6px; border-radius: 3px; background: #f85149; overflow: hidden; margin-top: 4px; }
+.ss-bar-l { display: block; height: 100%; background: #3fb950; }
+.ss-bar-cap { display: flex; justify-content: space-between; font-size: 11px; color: #8b98a5; margin-top: 2px; }
+.ss-sec { border-top: 1px solid #21262d; margin-top: 9px; padding-top: 8px; }
+.ss-sec-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #8b98a5; margin-bottom: 5px; display: flex; justify-content: space-between; gap: 8px; }
+.ss-sec-x { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.ss-row { display: flex; align-items: center; gap: 6px; min-height: 22px; font-size: 12.5px; }
+.ss-row-t { min-width: 0; }
+.ss-row-t .ss-handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+.ss-right { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ss-sym { font-weight: 700; color: #7dd3fc; cursor: pointer; }
+.ss-handle { font-weight: 600; color: #e6edf3; cursor: pointer; }
+.ss-dir { font-size: 9.5px; font-weight: 800; letter-spacing: .4px; padding: 1px 5px; border-radius: 5px; }
+.ss-dir-long { background: rgba(63, 185, 80, .15); color: #3fb950; }
+.ss-dir-short { background: rgba(248, 81, 73, .15); color: #f85149; }
+.ss-dir-both { background: #1e293b; color: #94a3b8; }
+.ss-kind { font-size: 9.5px; font-weight: 700; color: #8b98a5; min-width: 38px; }
+.ss-flag { font-size: 9.5px; padding: 0 4px; border-radius: 4px; border: 1px solid #30363d; color: #d29922; }
+.ss-call { padding: 3px 0; }
+.ss-quote { font-size: 12px; color: #b1bac4; margin: 1px 0 3px 44px; padding-left: 8px; border-left: 2px solid #30363d; word-break: break-word; }
+.ss-thesis { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #30363d; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; }
+.ss-thesis-long { border-left-color: #3fb950; }
+.ss-thesis-short { border-left-color: #f85149; }
+.ss-thesis-t { font-weight: 650; font-size: 12.5px; color: #f0f6fc; margin-bottom: 3px; }
+.ss-cond { font-size: 11.5px; color: #b1bac4; margin-top: 2px; }
+.ss-cond-wrong b { color: #f0883e; }
+.ss-thesis-m { font-size: 10.5px; color: #8b98a5; margin-top: 3px; }
+.ss-sig { font-size: 12px; background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 5px 8px; margin-bottom: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ss-sig-hot { border-color: rgba(94, 234, 212, .35); }
+.ss-sig-warn { border-color: rgba(210, 153, 34, .4); }
+.ss-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ss-trust { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: #8b98a5; }
+.ss-trust span { background: #161b22; border: 1px solid #21262d; border-radius: 6px; padding: 2px 6px; }
+.ss-foot { display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 7px; border-top: 1px solid #21262d; font-size: 11px; color: #8b98a5; }
+.ss-powered { margin-left: auto; padding-left: 8px; font-size: 10px; letter-spacing: .2px; color: #6e7b87; white-space: nowrap; }
+.ss-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #5eead4, #38bdf8); display: inline-block; }
+.ss-card-loading { display: flex; align-items: center; gap: 10px; padding: 18px 16px; }
+.ss-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #30363d; border-top-color: #5eead4; animation: ss-spin .7s linear infinite; }
+@keyframes ss-spin { to { transform: rotate(360deg); } }
+.ss-card-error { padding: 14px 16px; }
+
+.ss-more-btn {
+  all: unset; display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  font: 600 11px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #7dd3fc; background: rgba(56, 189, 248, .10); border: 1px solid rgba(56, 189, 248, .28);
+}
+.ss-more-btn:hover { background: rgba(56, 189, 248, .2); }
+.ss-more-btn:focus-visible { outline: 2px solid #5eead4; }
+.ss-more[hidden] { display: none; }
+
+/* Tier legend popup: custom (never a native title tooltip), dark card style, kept inside the card/viewport. */
+.ss-tierlegend {
+  all: initial; position: fixed; z-index: 2147483001; display: none; box-sizing: border-box; width: 292px; max-width: calc(100vw - 16px);
+  padding: 9px 10px 8px; border-radius: 12px; background: #111820; color: #c9d1d9; border: 1px solid #2a3441;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .55); cursor: default;
+  font: 400 11.5px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.ss-tierlegend.ss-tierlegend-open { display: block; }
+.ss-tierlegend-h { font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8b98a5; margin-bottom: 5px; }
+.ss-tierlegend-row { display: flex; align-items: flex-start; gap: 7px; padding: 4px 5px; border-radius: 8px; }
+.ss-tierlegend-row .ss-tier { flex: 0 0 auto; margin-top: 1px; min-width: 52px; text-align: center; box-sizing: border-box; }
+.ss-tierlegend-cur { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.ss-tierlegend-now { color: #8b98a5; font-size: 10px; white-space: nowrap; }
