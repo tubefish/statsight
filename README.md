@@ -4,6 +4,8 @@
 
 **Hover a tracked trader's StatSight badge, or any $TICKER, on X and see their real track record, right in your feed.**
 
+Source code: [github.com/tubefish/statsight](https://github.com/tubefish/statsight) · Live sandbox: [statsight-nrh8.onrender.com](https://statsight-nrh8.onrender.com)
+
 Crypto Twitter is full of calls with no accountability. StatSight is a Chrome extension (Manifest V3) plus a small live backend. It puts verified trader data on top of X:
 
 - **Tracked traders get a badge** next to their @handle (tweet authors and @mentions, Who to follow, X hover cards), labelled **Check Trader Stats**. Every badge uses the same light-blue pill, whatever the trader's tier. Hover or click the badge (not the name or @handle) for a card with:
@@ -29,12 +31,10 @@ The extension always uses the hosted StatSight backend, which holds the API key 
 
 By default the extension uses the hosted backend at **https://statsight-nrh8.onrender.com**, so there is nothing to configure. The live web sandbox is at the same address: https://statsight-nrh8.onrender.com
 
-To point it at a different backend instead, click the StatSight toolbar icon, enter the URL under *Backend URL* and click **Save**.
-
 To run your own backend, get an API key at https://app.centaur.io/settings/api (the free tier is enough: 1,000 requests/hour).
 
-- The extension's only permission is `storage` (for the backend URL and display settings).
-- The status dot and text show whether the backend is connected.
+- The extension's only permission is `storage` (for display and theme settings).
+- The status dot and text show whether the server is connected, e.g. "Connected · 336 tracked traders".
 - The free hosting tier sleeps when idle. If a request takes more than about 5 seconds, the loading card and the popup status say "Waking up the server, this can take ~30s…". Requests wait up to 90 seconds, so a cold start doesn't fail.
 - Errors are never silent. If the backend can't be reached, the popup says so. A 429 from the data API shows "Rate limited by the data API — try again shortly."
 
@@ -43,7 +43,7 @@ To run your own backend, get an API key at https://app.centaur.io/settings/api (
 You need Node.js 22.9 or newer and an API key (see above).
 
 ~~~bash
-git clone <this repo> statsight && cd statsight
+git clone https://github.com/tubefish/statsight.git && cd statsight
 cp .env.example .env          # then paste your key into CENTAUR_API_KEY
 npm install
 npm start                     # → http://localhost:3000
@@ -64,7 +64,7 @@ npm run check                 # syntax, manifest and secret-leak checks
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and select the `extension/` folder. You can also download the zip from the live sandbox at https://statsight-nrh8.onrender.com and pick the unzipped `statsight` folder.
-3. Click the StatSight toolbar icon. The backend URL defaults to `https://statsight-nrh8.onrender.com`, so there is nothing to change. (You can enter a different backend URL and click **Save** if you run your own.)
+3. Click the StatSight toolbar icon. It connects to the hosted backend at `https://statsight-nrh8.onrender.com` automatically, so there is nothing to configure.
 
    A green dot means it's connected.
 4. Open https://x.com and scroll. Tracked traders show a light-blue **Check Trader Stats** badge. Hover or click the badge, or hover any $TICKER.
@@ -73,7 +73,18 @@ Inside the trader card, the tier chip is colour-coded (Elite gold, Proven green,
 
 Hovering or clicking the tier chip opens a small legend popup that explains all four tiers (Elite, Proven, Active, Tracked) and highlights the trader's current tier.
 
-The popup also has a quick lookup box and toggles for badges and ticker cards.
+### The popup
+
+Click the StatSight toolbar icon to open the popup:
+
+- **Header:** the StatSight logo, name and tagline, a status dot, and a **gear** button on the right.
+- **Status line:** "Connected · 336 tracked traders" with the live count. If the server can't be reached it says "Can't reach server"; while a sleeping free-tier server wakes up it says "Waking up the server, this can take ~30s…".
+- **Search:** a search box and **Look up** button for any @handle, $TICKER or coin name (e.g. Solana), with the result card below.
+- **Settings** (gear icon, back arrow to return):
+  - **Trader badges & cards** and **$TICKER cards** toggles
+  - **Theme**: Auto / Light / Dark (default Auto, which follows your system's light/dark setting). The theme applies to the popup and to the cards and tier legend on X; the badge on posts looks the same in both themes.
+  - **View source on GitHub ↗**, which opens [github.com/tubefish/statsight](https://github.com/tubefish/statsight) in a new tab
+- **Footer:** "Powered by Centaur" and the extension version.
 
 ## Architecture
 
@@ -142,7 +153,7 @@ The backend is a single stateless Node process. Set `CENTAUR_API_KEY` as a secre
 - **Railway:** New Project → Deploy from GitHub repo. Add the variable `CENTAUR_API_KEY`. The start command `npm start` is detected automatically.
 - **Fly.io:** `fly launch` (Node is auto-detected), then `fly secrets set CENTAUR_API_KEY=...` and `fly deploy`.
 
-The hosted backend is live at https://statsight-nrh8.onrender.com and is the extension's default. If you deploy your own, open the extension popup, set the backend URL to your `https://…` URL and click Save.
+The hosted backend is live at https://statsight-nrh8.onrender.com and is the extension's built-in default.
 
 ## Project layout
 

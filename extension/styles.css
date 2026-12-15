@@ -119,3 +119,52 @@ html.ss-off a.ss-cashtag { text-decoration: inherit !important; }
 .ss-tierlegend-row .ss-tier { flex: 0 0 auto; margin-top: 1px; min-width: 52px; text-align: center; box-sizing: border-box; }
 .ss-tierlegend-cur { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .ss-tierlegend-now { color: #8b98a5; font-size: 10px; white-space: nowrap; }
+
+/* Light theme (popup setting: Auto / Light / Dark). Applied via data-ss-theme on <html>; the badge on posts stays identical. */
+html[data-ss-theme="light"] .ss-pop {
+  background: #ffffff; color: #0f172a; border-color: #dbe2ea;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .16), 0 0 0 1px rgba(15, 23, 42, .04);
+  scrollbar-color: #cbd5e1 transparent;
+}
+html[data-ss-theme="light"] .ss-card { color: #0f172a; }
+html[data-ss-theme="light"] .ss-card a { color: #0f766e; }
+html[data-ss-theme="light"] .ss-card b, html[data-ss-theme="light"] .ss-title, html[data-ss-theme="light"] .ss-stat-v, html[data-ss-theme="light"] .ss-thesis-t { color: #0b1220; }
+html[data-ss-theme="light"] .ss-sub, html[data-ss-theme="light"] .ss-stat-l, html[data-ss-theme="light"] .ss-bar-cap, html[data-ss-theme="light"] .ss-muted,
+html[data-ss-theme="light"] .ss-sec-h, html[data-ss-theme="light"] .ss-kind, html[data-ss-theme="light"] .ss-trust, html[data-ss-theme="light"] .ss-thesis-m,
+html[data-ss-theme="light"] .ss-foot { color: #5b6878; }
+html[data-ss-theme="light"] .ss-avatar { background: #e2e8f0; }
+html[data-ss-theme="light"] .ss-avatar::before { color: #5b6878; }
+html[data-ss-theme="light"] .ss-tier { background: #e2e8f0; color: #334155; }
+html[data-ss-theme="light"] .ss-tier.ss-tier-elite { background: #fef3c7; color: #92400e; }
+html[data-ss-theme="light"] .ss-tier.ss-tier-proven { background: #dcfce7; color: #166534; }
+html[data-ss-theme="light"] .ss-tier.ss-tier-active { background: #e0f2fe; color: #075985; }
+html[data-ss-theme="light"] .ss-tier.ss-tier-tracked { background: #e0f2fe; color: #075985; }
+html[data-ss-theme="light"] .ss-stat, html[data-ss-theme="light"] .ss-sig, html[data-ss-theme="light"] .ss-trust span { background: #f6f8fb; border-color: #e3e8ef; }
+html[data-ss-theme="light"] .ss-up, html[data-ss-theme="light"] .ss-ok { color: #15803d !important; }
+html[data-ss-theme="light"] .ss-down { color: #dc2626 !important; }
+html[data-ss-theme="light"] .ss-ok { color: #15803d; }
+html[data-ss-theme="light"] .ss-bar { background: #ef4444; }
+html[data-ss-theme="light"] .ss-bar-l { background: #16a34a; }
+html[data-ss-theme="light"] .ss-sec, html[data-ss-theme="light"] .ss-foot { border-top-color: #e6ebf1; }
+html[data-ss-theme="light"] .ss-sym { color: #0369a1; }
+html[data-ss-theme="light"] .ss-handle { color: #0f172a; }
+html[data-ss-theme="light"] .ss-dir-long { background: #dcfce7; color: #15803d; }
+html[data-ss-theme="light"] .ss-dir-short { background: #fee2e2; color: #b91c1c; }
+html[data-ss-theme="light"] .ss-dir-both { background: #e2e8f0; color: #334155; }
+html[data-ss-theme="light"] .ss-flag { border-color: #d3dae4; color: #a16207; }
+html[data-ss-theme="light"] .ss-quote { color: #334155; border-left-color: #cbd5e1; }
+html[data-ss-theme="light"] .ss-thesis { background: #f6f8fb; border-color: #e3e8ef; border-left-color: #cbd5e1; }
+html[data-ss-theme="light"] .ss-thesis-long { border-left-color: #16a34a; }
+html[data-ss-theme="light"] .ss-thesis-short { border-left-color: #dc2626; }
+html[data-ss-theme="light"] .ss-cond { color: #334155; }
+html[data-ss-theme="light"] .ss-cond-wrong b { color: #c2410c; }
+html[data-ss-theme="light"] .ss-sig-hot { border-color: rgba(13, 148, 136, .4); }
+html[data-ss-theme="light"] .ss-sig-warn { border-color: rgba(202, 138, 4, .45); }
+html[data-ss-theme="light"] .ss-powered { color: #7b8794; }
+html[data-ss-theme="light"] .ss-spinner { border-color: #dbe2ea; border-top-color: #0d9488; }
+html[data-ss-theme="light"] .ss-more-btn { color: #0369a1; background: #e0f2fe; border-color: #bae6fd; }
+html[data-ss-theme="light"] .ss-more-btn:hover { background: #bae6fd; }
+html[data-ss-theme="light"] .ss-more-btn:focus-visible { outline-color: #0d9488; }
+html[data-ss-theme="light"] .ss-tierlegend { background: #ffffff; color: #334155; border-color: #dbe2ea; box-shadow: 0 12px 32px rgba(15, 23, 42, .16); }
+html[data-ss-theme="light"] .ss-tierlegend-h, html[data-ss-theme="light"] .ss-tierlegend-now { color: #5b6878; }
+html[data-ss-theme="light"] .ss-tierlegend-cur { background: rgba(15, 23, 42, .045); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }

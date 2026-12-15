@@ -5,7 +5,8 @@
   if (!SS || window.__statsightLoaded) return;
   window.__statsightLoaded = true;
 
-  const DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true };
+  const DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true, theme: 'auto' };
+  const lightMq = window.matchMedia('(prefers-color-scheme: light)');
   const HANDLES_TTL = 15 * 60 * 1000;
   const HANDLE_TEXT = /^@([A-Za-z0-9_]{1,15})$/;
   const CASHTAG_TEXT = /^\$([A-Za-z][A-Za-z0-9._]{0,11})$/;
@@ -102,7 +103,15 @@
 
   function applySettings() {
     document.documentElement.classList.toggle('ss-off', !settings.badges);
+    applyTheme();
   }
+
+  // Theme (Auto / Light / Dark, set in the popup settings) for the cards and tier legend. The badge is not themed.
+  function applyTheme() {
+    const pref = settings.theme === 'light' || settings.theme === 'dark' ? settings.theme : 'auto';
+    document.documentElement.setAttribute('data-ss-theme', pref === 'auto' ? (lightMq.matches ? 'light' : 'dark') : pref);
+  }
+  lightMq.addEventListener('change', () => applyTheme());
 
   SS.installHover({
     load: async (kind, key) => api(kind === 'ticker' ? '/api/ticker/' + encodeURIComponent(key) : '/api/trader/' + encodeURIComponent(key)),

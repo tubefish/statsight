@@ -1,22 +1,52 @@
-// StatSight popup: backend status, quick lookup and display settings.
-const SYNC_DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true };
+// StatSight popup: connection status, quick lookup, and a settings view (display toggles, theme, source link).
+const SYNC_DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true, theme: 'auto' };
 const $ = (id) => document.getElementById(id);
 const send = (msg) => new Promise((resolve) => chrome.runtime.sendMessage(msg, (res) => resolve(chrome.runtime.lastError ? { ok: false, error: 'Extension is restarting — try again.' } : res)));
+const WAKING = 'Waking up the server, this can take ~30s…';
+const lightMq = window.matchMedia('(prefers-color-scheme: light)');
 
-function setMsg(text, kind) { const m = $('msg'); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
-const bumpRev = () => chrome.storage.sync.set({ configRev: Date.now() }); // tells open X tabs to reload their handle index
+// ---- theme ----
+function applyTheme(pref) {
+  pref = pref === 'light' || pref === 'dark' ? pref : 'auto';
+  const root = document.documentElement;
+  root.setAttribute('data-ss-theme-pref', pref);
+  root.setAttribute('data-ss-theme', pref === 'auto' ? (lightMq.matches ? 'light' : 'dark') : pref);
+  document.querySelectorAll('#themeSeg [data-theme]').forEach((b) => b.setAttribute('aria-checked', String(b.getAttribute('data-theme') === pref)));
+}
+lightMq.addEventListener('change', () => applyTheme(document.documentElement.getAttribute('data-ss-theme-pref')));
 
+// ---- views ----
+function showSettings(open) {
+  $('views').classList.toggle('show-settings', open);
+  $('settingsView').setAttribute('aria-hidden', String(!open));
+  $('mainView').setAttribute('aria-hidden', String(open));
+  // Keep the hidden view out of the tab order.
+  $('mainView').inert = open;
+  $('settingsView').inert = !open;
+  (open ? $('backBtn') : $('openSettings')).focus();
+}
+
+// ---- status (never shows the backend URL) ----
 async function refreshStatus() {
   const dot = $('status'); const txt = $('statusText');
   dot.className = 'dot'; txt.className = 'statusline'; txt.textContent = 'Checking…';
-  const slow = setTimeout(() => { txt.textContent = 'Waking up the server, this can take ~30s…'; }, 5000);
+  dot.setAttribute('aria-label', 'Checking connection');
+  const slow = setTimeout(() => { txt.textContent = WAKING; txt.className = 'statusline wait'; dot.className = 'dot wait'; }, 5000);
   const s = await send({ type: 'ss-status' });
   clearTimeout(slow);
-  dot.className = 'dot ' + (s && s.connected ? 'ok' : 'bad');
-  txt.textContent = (s && s.message) || 'Unknown status';
-  if (!(s && s.connected)) txt.className = 'statusline bad';
-  dot.title = s && s.connected ? 'connected' : 'not connected';
+  if (s && s.connected) {
+    dot.className = 'dot ok';
+    txt.textContent = 'Connected' + (typeof s.handles === 'number' ? ' · ' + s.handles + ' tracked traders' : '');
+    dot.setAttribute('aria-label', 'Connected');
+  } else {
+    dot.className = 'dot bad'; txt.className = 'statusline bad';
+    txt.textContent = s && s.code === 'BACKEND_TIMEOUT' ? "Can't reach server (timed out)" : "Can't reach server";
+    dot.setAttribute('aria-label', "Can't reach server");
+  }
 }
+
+// ---- lookup ----
+function markResult() { document.body.classList.toggle('has-result', !!$('result').childElementCount); }
 
 async function lookup(q) {
   const SS = window.StatSight;
@@ -25,30 +55,43 @@ async function lookup(q) {
   const out = $('result');
   const plain = SS.isPlainQuery(q);
   out.innerHTML = SS.renderLoading(plain ? parsed.key : parsed.kind === 'ticker' ? '$' + parsed.key : '@' + parsed.key);
+  markResult();
   // Plain words: trader first, then coin name / ticker (shared lookupQuery).
   const doneWaiting = SS.watchSlowLoad(out);
   const res = await SS.lookupQuery(q, (path) => send({ type: 'ss-fetch', path }));
   doneWaiting();
   if (res && res.ok) { out.innerHTML = SS.render(res.kind, res.data); SS.wireImages(out); SS.wireExpand(out); }
   else out.innerHTML = SS.renderError((res && res.error) || 'Lookup failed');
+  markResult();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   const s = await chrome.storage.sync.get(SYNC_DEFAULTS);
-  $('backend').value = s.backend; $('badges').checked = !!s.badges; $('tickers').checked = !!s.tickers;
+  $('badges').checked = !!s.badges; $('tickers').checked = !!s.tickers;
+  applyTheme(s.theme);
+  const version = 'v' + chrome.runtime.getManifest().version;
+  document.querySelectorAll('.ver').forEach((el) => { el.textContent = version; });
+  showSettings(false);
+
+  $('openSettings').addEventListener('click', () => showSettings(true));
+  $('backBtn').addEventListener('click', () => showSettings(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('views').classList.contains('show-settings')) showSettings(false); });
 
   $('badges').addEventListener('change', (e) => chrome.storage.sync.set({ badges: e.target.checked }));
   $('tickers').addEventListener('change', (e) => chrome.storage.sync.set({ tickers: e.target.checked }));
-
-  $('saveBackend').addEventListener('click', async () => {
-    let v = $('backend').value.trim().replace(/\/+$/, '');
-    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-    $('backend').value = v;
-    await chrome.storage.sync.set({ backend: v }); await bumpRev();
-    setMsg('Backend URL saved.', 'ok'); refreshStatus();
+  $('themeSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-theme]');
+    if (!b) return;
+    const pref = b.getAttribute('data-theme');
+    applyTheme(pref);
+    chrome.storage.sync.set({ theme: pref });
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'sync' && changes.theme) applyTheme(changes.theme.newValue);
   });
 
   $('lookup').addEventListener('submit', (e) => { e.preventDefault(); lookup($('q').value); });
+  document.querySelectorAll('.chip[data-q]').forEach((c) => c.addEventListener('click', () => { $('q').value = c.getAttribute('data-q'); lookup($('q').value); }));
   $('result').addEventListener('click', (e) => {
     const el = e.target.closest('[data-ss-kind]');
     if (!el) return;

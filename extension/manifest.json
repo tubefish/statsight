@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StatSight",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "short_name": "StatSight",
   "description": "StatSight, powered by Centaur: hover a tracked trader badge or $TICKER on X to see their live track record. Uses the hosted StatSight backend.",
   "permissions": [
