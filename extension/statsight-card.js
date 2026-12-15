@@ -229,6 +229,16 @@
   }
   function stat(label, value, c) { return '<div class="ss-stat"><div class="ss-stat-v ' + (c || '') + '">' + value + '</div><div class="ss-stat-l">' + esc(label) + '</div></div>'; }
   const renderLoading = (label) => '<div class="ss-card ss-card-loading"><div class="ss-spinner"></div><div class="ss-muted">Loading stats for ' + esc(label) + '…</div></div>';
+  // If a request is still pending after ~5s (e.g. the free-tier server is waking up), show a friendly note in the loading card.
+  const SLOW_LOAD_MS = 5000;
+  const SLOW_LOAD_MSG = 'Waking up the server, this can take ~30s…';
+  function watchSlowLoad(root) {
+    const t = setTimeout(() => {
+      const el = root && root.querySelector && root.querySelector('.ss-card-loading .ss-muted');
+      if (el && !el.querySelector('.ss-slow')) el.insertAdjacentHTML('beforeend', '<div class="ss-slow ss-small">' + SLOW_LOAD_MSG + '</div>');
+    }, SLOW_LOAD_MS);
+    return () => clearTimeout(t);
+  }
   const renderError = (msg) => '<div class="ss-card ss-card-error"><div class="ss-title">StatSight</div><div class="ss-muted">' + esc(msg) + '</div></div>';
   const render = (kind, data) => (kind === 'ticker' ? renderTicker(data) : renderTrader(data));
   /** Remove avatars that fail to load (inline onerror is blocked by X's and MV3's CSP). */
@@ -321,12 +331,15 @@
       const ck = kind + ':' + key.toLowerCase(); const hit = cache.get(ck);
       if (hit && hit.data && Date.now() - hit.at < TTL) { p.innerHTML = render(kind, hit.data); wireImages(p); wireExpand(p); place(); return; }
       p.innerHTML = renderLoading(kind === 'ticker' ? '$' + key.toUpperCase() : '@' + key); place();
+      const doneWaiting = watchSlowLoad(p);
       try {
         const pending = hit && hit.promise ? hit.promise : load(kind, key);
         cache.set(ck, { promise: pending, at: Date.now() });
         const data = await pending; cache.set(ck, { data, at: Date.now() });
+        doneWaiting();
         if (my === token) { p.innerHTML = render(kind, data); wireImages(p); wireExpand(p); place(); }
       } catch (err) {
+        doneWaiting();
         cache.delete(ck);
         if (my === token) { p.innerHTML = renderError(err && err.message ? err.message : 'Lookup failed'); place(); }
       }
@@ -445,5 +458,5 @@
 
   if (typeof document !== 'undefined' && document.documentElement) installTierLegend(document);
 
-  global.StatSight = { renderTrader, renderTicker, renderLoading, renderError, render, installHover, parseQuery, wireImages, wireExpand, installTierLegend, lookupQuery, isPlainQuery, esc, ago };
+  global.StatSight = { renderTrader, renderTicker, renderLoading, renderError, render, installHover, parseQuery, wireImages, wireExpand, installTierLegend, lookupQuery, isPlainQuery, watchSlowLoad, esc, ago };
 })(typeof window !== 'undefined' ? window : globalThis);

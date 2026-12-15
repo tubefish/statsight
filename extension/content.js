@@ -5,7 +5,7 @@
   if (!SS || window.__statsightLoaded) return;
   window.__statsightLoaded = true;
 
-  const DEFAULTS = { backend: 'http://localhost:3000', badges: true, tickers: true };
+  const DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true };
   const HANDLES_TTL = 15 * 60 * 1000;
   const HANDLE_TEXT = /^@([A-Za-z0-9_]{1,15})$/;
   const CASHTAG_TEXT = /^\$([A-Za-z][A-Za-z0-9._]{0,11})$/;

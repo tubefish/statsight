@@ -1,5 +1,5 @@
 // StatSight popup: backend status, quick lookup and display settings.
-const SYNC_DEFAULTS = { backend: 'http://localhost:3000', badges: true, tickers: true };
+const SYNC_DEFAULTS = { backend: 'https://statsight-nrh8.onrender.com', badges: true, tickers: true };
 const $ = (id) => document.getElementById(id);
 const send = (msg) => new Promise((resolve) => chrome.runtime.sendMessage(msg, (res) => resolve(chrome.runtime.lastError ? { ok: false, error: 'Extension is restarting — try again.' } : res)));
 
@@ -9,7 +9,9 @@ const bumpRev = () => chrome.storage.sync.set({ configRev: Date.now() }); // tel
 async function refreshStatus() {
   const dot = $('status'); const txt = $('statusText');
   dot.className = 'dot'; txt.className = 'statusline'; txt.textContent = 'Checking…';
+  const slow = setTimeout(() => { txt.textContent = 'Waking up the server, this can take ~30s…'; }, 5000);
   const s = await send({ type: 'ss-status' });
+  clearTimeout(slow);
   dot.className = 'dot ' + (s && s.connected ? 'ok' : 'bad');
   txt.textContent = (s && s.message) || 'Unknown status';
   if (!(s && s.connected)) txt.className = 'statusline bad';
@@ -24,7 +26,9 @@ async function lookup(q) {
   const plain = SS.isPlainQuery(q);
   out.innerHTML = SS.renderLoading(plain ? parsed.key : parsed.kind === 'ticker' ? '$' + parsed.key : '@' + parsed.key);
   // Plain words: trader first, then coin name / ticker (shared lookupQuery).
+  const doneWaiting = SS.watchSlowLoad(out);
   const res = await SS.lookupQuery(q, (path) => send({ type: 'ss-fetch', path }));
+  doneWaiting();
   if (res && res.ok) { out.innerHTML = SS.render(res.kind, res.data); SS.wireImages(out); SS.wireExpand(out); }
   else out.innerHTML = SS.renderError((res && res.error) || 'Lookup failed');
 }

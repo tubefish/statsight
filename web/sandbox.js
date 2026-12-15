@@ -7,7 +7,7 @@
   const load = (kind, key) => getJson((kind === 'ticker' ? '/api/ticker/' : '/api/trader/') + encodeURIComponent(key));
 
   SS.installHover({ load });
-  $('origin').textContent = location.origin;
+  if ($('origin')) $('origin').textContent = location.origin; // element removed in v1.8.0 install text
 
   function badge(handle) {
     const m = tracked[handle.toLowerCase()];

@@ -27,12 +27,15 @@ All numbers come live from the trader-data v2 API. Nothing is mocked.
 
 The extension always uses the hosted StatSight backend, which holds the API key on the server. Users never enter a key.
 
-A StatSight backend must be running: your local one (`http://localhost:3000`) or a deployed URL. To change it, click the StatSight toolbar icon, enter the URL under *Backend URL* and click **Save**.
+By default the extension uses the hosted backend at **https://statsight-nrh8.onrender.com**, so there is nothing to configure. The live web sandbox is at the same address: https://statsight-nrh8.onrender.com
+
+To point it at a different backend instead, click the StatSight toolbar icon, enter the URL under *Backend URL* and click **Save**.
 
 To run your own backend, get an API key at https://app.centaur.io/settings/api (the free tier is enough: 1,000 requests/hour).
 
 - The extension's only permission is `storage` (for the backend URL and display settings).
 - The status dot and text show whether the backend is connected.
+- The free hosting tier sleeps when idle. If a request takes more than about 5 seconds, the loading card and the popup status say "Waking up the server, this can take ~30s…". Requests wait up to 90 seconds, so a cold start doesn't fail.
 - Errors are never silent. If the backend can't be reached, the popup says so. A 429 from the data API shows "Rate limited by the data API — try again shortly."
 
 ## Quick start for the hosted backend (about 5 minutes)
@@ -60,8 +63,8 @@ npm run check                 # syntax, manifest and secret-leak checks
 ## Load the Chrome extension (30 seconds)
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and select the `extension/` folder. You can also download the zip from the sandbox page and pick the unzipped `statsight` folder.
-3. Click the StatSight toolbar icon. The backend URL defaults to `http://localhost:3000`; change it to your deployed URL if needed, then click **Save**.
+2. Click **Load unpacked** and select the `extension/` folder. You can also download the zip from the live sandbox at https://statsight-nrh8.onrender.com and pick the unzipped `statsight` folder.
+3. Click the StatSight toolbar icon. The backend URL defaults to `https://statsight-nrh8.onrender.com`, so there is nothing to change. (You can enter a different backend URL and click **Save** if you run your own.)
 
    A green dot means it's connected.
 4. Open https://x.com and scroll. Tracked traders show a light-blue **Check Trader Stats** badge. Hover or click the badge, or hover any $TICKER.
@@ -139,7 +142,7 @@ The backend is a single stateless Node process. Set `CENTAUR_API_KEY` as a secre
 - **Railway:** New Project → Deploy from GitHub repo. Add the variable `CENTAUR_API_KEY`. The start command `npm start` is detected automatically.
 - **Fly.io:** `fly launch` (Node is auto-detected), then `fly secrets set CENTAUR_API_KEY=...` and `fly deploy`.
 
-After deploying, open the extension popup, set the backend URL to your `https://…` URL and click Save.
+The hosted backend is live at https://statsight-nrh8.onrender.com and is the extension's default. If you deploy your own, open the extension popup, set the backend URL to your `https://…` URL and click Save.
 
 ## Project layout
 
