@@ -32,14 +32,14 @@ main { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 400px); 
 .calls { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
 .call { background: #16181c; border: 1px solid #2f3336; border-radius: 8px; padding: 2px 8px; }
 .call a { color: #7dd3fc; text-decoration: none; font-weight: 700; }
-aside { display: grid; gap: 16px; align-content: start; }
+aside { display: grid; gap: 16px; align-content: start; position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .panel { background: #0d1117; border: 1px solid #2f3336; border-radius: 16px; overflow: hidden; }
 .panel-h { padding: 10px 14px; font-weight: 800; border-bottom: 1px solid #21262d; display: flex; justify-content: space-between; }
-#inspect { position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow-y: auto; }
+#inspect { max-height: 60vh; overflow-y: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; }
 .chip { background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 3px 10px; font-size: 13px; color: #e6edf3; text-decoration: none; cursor: help; display: inline-flex; gap: 5px; align-items: center; }
 .chip:hover { border-color: #5eead4; }
 .muted { color: #71767b; } .small { font-size: 12px; } .pad { padding: 12px 14px; }
-@media (max-width: 900px) { main { grid-template-columns: 1fr; } #inspect { position: static; max-height: none; } aside { order: -1; } }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } #inspect { max-height: none; } aside { order: -1; position: static; max-height: none; overflow: visible; } }
 .brand h1 { display: inline; }
 .brand .powered { font-size: 11px; color: #6e7b87; margin-left: 6px; }
