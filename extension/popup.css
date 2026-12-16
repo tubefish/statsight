@@ -12,15 +12,18 @@ html[data-ss-theme="light"] {
   --p-shadow: 0 1px 2px rgba(15, 23, 42, .06);
 }
 
-body { width: 384px; margin: 0; background: var(--p-bg); color: var(--p-text); overflow-x: hidden;
+html, body { width: 384px; min-width: 384px; max-width: 384px; margin: 0; overflow-x: hidden; }
+body { background: var(--p-bg); color: var(--p-text);
   font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 
-/* Sliding views */
-.views { display: flex; width: 200%; transition: transform .22s cubic-bezier(.2, .7, .3, 1); }
-.views.show-settings { transform: translateX(-50%); }
-.view { width: 50%; flex: 0 0 50%; min-height: 300px; display: flex; flex-direction: column; box-sizing: border-box; }
+/* Views: a simple swap. Only the active pane is in layout, so the popup never widens to fit both panes. */
+.views { display: block; width: 384px; overflow-x: hidden; }
+.view { width: 384px; min-height: 300px; display: flex; flex-direction: column; box-sizing: border-box; animation: view-in .16s ease-out; }
+.view[hidden] { display: none !important; }
+@keyframes view-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .view { animation: none; } }
 .view-settings { background: var(--p-bg); }
 
 /* Header */
@@ -36,7 +39,10 @@ button { cursor: pointer; }
 .icon-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
   border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--p-muted); transition: background .15s, color .15s; }
 .icon-btn:hover { background: var(--p-hover); color: var(--p-strong); }
+.icon-btn:focus { outline: none; }
 .icon-btn:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 1px; }
+/* After a mouse click, Chrome may focus the swapped-in button; never draw a ring for pointer focus. */
+.icon-btn.no-ring:focus, .icon-btn.no-ring:focus-visible { outline: none; }
 .view-settings .hd { gap: 8px; }
 .view-settings .icon-btn { margin-left: -6px; }
 

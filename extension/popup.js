@@ -16,15 +16,26 @@ function applyTheme(pref) {
 lightMq.addEventListener('change', () => applyTheme(document.documentElement.getAttribute('data-ss-theme-pref')));
 
 // ---- views ----
-function showSettings(open) {
-  $('views').classList.toggle('show-settings', open);
+function showSettings(open, keyboard) {
+  $('mainView').hidden = !!open;
+  $('settingsView').hidden = !open;
+  $('views').classList.toggle('show-settings', !!open);
   $('settingsView').setAttribute('aria-hidden', String(!open));
   $('mainView').setAttribute('aria-hidden', String(open));
   // Keep the hidden view out of the tab order.
   $('mainView').inert = open;
   $('settingsView').inert = !open;
-  (open ? $('backBtn') : $('openSettings')).focus();
+  // Move focus only for keyboard users; after a mouse click, focus the target without a visible ring.
+  const target = open ? $('backBtn') : $('openSettings');
+  $('backBtn').classList.toggle('no-ring', !keyboard);
+  $('openSettings').classList.toggle('no-ring', !keyboard);
+  if (keyboard) target.focus();
+  else if (open) target.focus({ preventScroll: true });
+  else if (document.activeElement === $('backBtn')) $('q').focus();
 }
+let keyboardMode = false;
+document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') keyboardMode = true; }, true);
+document.addEventListener('pointerdown', () => { keyboardMode = false; $('backBtn').classList.add('no-ring'); $('openSettings').classList.add('no-ring'); }, true);
 
 // ---- status (never shows the backend URL) ----
 async function refreshStatus() {
@@ -73,9 +84,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.ver').forEach((el) => { el.textContent = version; });
   showSettings(false);
 
-  $('openSettings').addEventListener('click', () => showSettings(true));
-  $('backBtn').addEventListener('click', () => showSettings(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('views').classList.contains('show-settings')) showSettings(false); });
+  $('openSettings').addEventListener('click', (e) => showSettings(true, e.detail === 0 || keyboardMode));
+  $('backBtn').addEventListener('click', (e) => showSettings(false, e.detail === 0 || keyboardMode));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('settingsView').hidden) showSettings(false, true); });
 
   $('badges').addEventListener('change', (e) => chrome.storage.sync.set({ badges: e.target.checked }));
   $('tickers').addEventListener('change', (e) => chrome.storage.sync.set({ tickers: e.target.checked }));

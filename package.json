@@ -1,6 +1,6 @@
 {
   "name": "statsight",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "private": true,
   "description": "StatSight (powered by Centaur): live trader receipts and smart-money positioning on X, via a Chrome extension + web sandbox.",
   "main": "server/index.js",
