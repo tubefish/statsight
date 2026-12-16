@@ -24,10 +24,10 @@ main { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 400px); 
 .post .ss-avatar { width: 40px; height: 40px; }
 .post-b { min-width: 0; flex: 1; }
 .post-h { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; font-size: 14.5px; }
-.post-h .handle { color: #71767b; text-decoration: none; cursor: help; margin-left: 4px; }
+.post-h .handle { color: #71767b; text-decoration: none; cursor: pointer; margin-left: 4px; }
 .post-h .src { margin-left: auto; font-size: 12px; text-decoration: none; color: #71767b; }
 .post-t { white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
-.mention { color: #1d9bf0; text-decoration: none; cursor: help; }
+.mention { color: #1d9bf0; text-decoration: none; cursor: pointer; }
 .cashtag { color: #1d9bf0; }
 .calls { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
 .call { background: #16181c; border: 1px solid #2f3336; border-radius: 8px; padding: 2px 8px; }
@@ -37,7 +37,7 @@ aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top:
 .panel-h { padding: 10px 14px; font-weight: 800; border-bottom: 1px solid #21262d; display: flex; justify-content: space-between; }
 #inspect { max-height: 60vh; overflow-y: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; }
-.chip { background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 3px 10px; font-size: 13px; color: #e6edf3; text-decoration: none; cursor: help; display: inline-flex; gap: 5px; align-items: center; }
+.chip { background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 3px 10px; font-size: 13px; color: #e6edf3; text-decoration: none; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
 .chip:hover { border-color: #5eead4; }
 .muted { color: #71767b; } .small { font-size: 12px; } .pad { padding: 12px 14px; }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; } #inspect { max-height: none; } aside { order: -1; position: static; max-height: none; overflow: visible; } }

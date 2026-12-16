@@ -29,13 +29,16 @@
       '<span class="muted"> · ' + esc(SS.ago(p.writtenAt)) + '</span>' + (p.url ? '<a class="src" href="' + esc(p.url) + '" target="_blank" rel="noopener">view on X ↗</a>' : '') + '</div>' +
       '<div class="post-t">' + linkify(p.text) + '</div>' + (calls ? '<div class="calls"><span class="muted">Parsed:</span> ' + calls + '</div>' : '') + '</div></article>';
   }
+  let inspectSeq = 0;
   async function inspect(q) {
     const parsed = SS.parseQuery(q); if (!parsed) return;
+    const seq = ++inspectSeq;
     const body = $('inspectBody'); body.className = '';
     const plain = SS.isPlainQuery(q);
     body.innerHTML = SS.renderLoading(plain ? parsed.key : parsed.kind === 'ticker' ? '$' + parsed.key : '@' + parsed.key);
     // Plain words: trader first, then coin name / ticker (shared lookupQuery).
     const res = await SS.lookupQuery(q, async (p) => { const r = await fetch(p); const b = await r.json().catch(() => ({})); return r.ok ? { ok: true, data: b } : { ok: false, status: r.status, code: b.error && b.error.code, error: (b.error && b.error.message) || 'HTTP ' + r.status }; });
+    if (seq !== inspectSeq) return; // a newer click/search won
     if (res && res.ok) { body.innerHTML = SS.render(res.kind, res.data); SS.wireImages(body); SS.wireExpand(body); }
     else body.innerHTML = SS.renderError((res && res.error) || 'Lookup failed');
     if (window.innerWidth < 900) $('inspect').scrollIntoView({ behavior: 'smooth' });
